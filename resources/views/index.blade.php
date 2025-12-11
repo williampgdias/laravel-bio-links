@@ -4,70 +4,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Bio Links</title>
-    <style>
-        body {
-            font-family: sans-serif;
-            text-align: center;
-            padding: 50px;
-            background: #f3f4f6;
-        }
-
-        .container {
-            max-width: 400px;
-            margin: 0 auto;
-            background: white;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
-
-        h1 {
-            color: #333;
-        }
-
-        .link-btn {
-            display: block;
-            background: #4f46e5;
-            color: white;
-            padding: 15px;
-            margin: 10px 0;
-            text-decoration: none;
-            border-radius: 50px;
-            font-weight: bold;
-            transition: 0.3s;
-        }
-
-        .link-btn:hover {
-            background: #4338ca;
-            transform: scale(1.02);
-        }
-
-        .empty-msg {
-            color: #666;
-            margin-top: 20px;
-        }
-    </style>
+    <title>William Dias | Links</title>
+    @vite('resources/css/app.css')
 </head>
 
-<body>
-    <div class="container">
-        <img src="https://ui-avatars.com/api/?name=William+Dias&background=random" style="border-radius: 50%; width: 100px;">
-        <h1>William Dias</h1>
-        <p>Backend Developer PHP 🐘</p>
+<body class="bg-gray-900 text-white font-sans antialiased">
 
-        <div class="links-list">
+    <div class="max-w-md mx-auto min-h-screen flex flex-col items-center justify-center p-6">
+
+        <div class="relative">
+            <div class="absolute -inset-1 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full blur opacity-75"></div>
+            <img src="https://ui-avatars.com/api/?name=William+Dias&background=random&size=128"
+                class="relative rounded-full w-24 h-24 border-4 border-gray-900 shadow-xl mb-4">
+        </div>
+
+        <h1 class="text-2xl font-bold mb-1">William Dias</h1>
+        <p class="text-gray-400 mb-8">Backend Developer PHP 🐘</p>
+
+        <div class="w-full space-y-4">
             @foreach ($links as $link)
-            <a href="{{ $link->url }}" target="_blank" class="link-btn">
+            <a href="{{ $link->url }}" target="_blank"
+                class="block w-full bg-gray-800 hover:bg-gray-700 border border-gray-700 hover:border-purple-500 text-center py-4 rounded-xl transition transform hover:-translate-y-1 hover:shadow-lg font-semibold tracking-wide">
                 {{ $link->title }}
             </a>
             @endforeach
-
-            @if($links->isEmpty())
-            <p class="empty-msg">No links created yet.</p>
-            @endif
         </div>
+
+        <div class="mt-12 text-sm text-gray-500">
+            © {{ date('Y') }} BioLinks
+        </div>
+
     </div>
+
 </body>
 
 </html>
