@@ -15,4 +15,23 @@ class LinkController extends Controller
         // Return the view with the data
         return view('index', ['links' => $links]);
     }
+
+    // Show the form to create a new link
+    public function create()
+    {
+        return view('links.create');
+    }
+
+    // Store the new link in the database
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'title' => 'required|max:255',
+            'url' => 'required|url'
+        ]);
+
+        Link::create($validated);
+
+        return redirect()->route('links.index');
+    }
 }

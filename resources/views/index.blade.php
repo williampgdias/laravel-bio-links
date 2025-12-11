@@ -13,7 +13,8 @@
     <div class="max-w-md mx-auto min-h-screen flex flex-col items-center justify-center p-6">
 
         <div class="relative">
-            <div class="absolute -inset-1 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full blur opacity-75"></div>
+            <div class="absolute -inset-1 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full blur opacity-75">
+            </div>
             <img src="https://ui-avatars.com/api/?name=William+Dias&background=random&size=128"
                 class="relative rounded-full w-24 h-24 border-4 border-gray-900 shadow-xl mb-4">
         </div>
