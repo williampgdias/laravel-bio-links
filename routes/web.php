@@ -1,7 +1,7 @@
 <?php
 
+use App\Http\Controllers\LinkController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+// Main Page - List all links
+Route::get('/', [LinkController::class, 'index'])->name('links.index');
