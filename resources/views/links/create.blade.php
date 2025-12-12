@@ -31,8 +31,7 @@
                     Save Link
                 </button>
 
-                <a href="{{ route('links.index') }}"
-                    class="block text-center text-gray-500 hover:text-white mt-4 text-sm">
+                <a href="{{ route('home') }}" class="block text-center text-gray-500 hover:text-white mt-4 text-sm">
                     Cancel and Go Back
                 </a>
             </form>

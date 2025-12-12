@@ -32,6 +32,6 @@ class LinkController extends Controller
 
         Link::create($validated);
 
-        return redirect()->route('links.index');
+        return redirect()->route('home');
     }
 }
