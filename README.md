@@ -1,59 +1,98 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🔗 BioLinks (Laravel LinkTree Clone)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A modern, responsive link management platform built with **Laravel 10**, **Docker**, and **Tailwind CSS**. This project serves as a centralized hub for social media profiles, portfolios, and contact information, featuring a complete Admin CRUD system protected by authentication.
 
-## About Laravel
+![Laravel](https://img.shields.io/badge/Laravel-10.x-FF2D20?style=for-the-badge&logo=laravel) ![PHP](https://img.shields.io/badge/PHP-8.2-777BB4?style=for-the-badge&logo=php) ![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css) ![Docker](https://img.shields.io/badge/Docker-Sail-2496ED?style=for-the-badge&logo=docker)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 📱 Public Profile (The "BioLink")
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+The main landing page is designed to be mobile-first and visually appealing. It fetches links dynamically from the database and displays them in a clean, dark-mode layout. This view is accessible to anyone (public route).
 
-## Learning Laravel
+![Public Profile View](prints/print01.png)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+---
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## 🔐 Authentication & Security
 
-## Laravel Sponsors
+Security is handled via **Laravel Breeze**. To manage the links, the owner must authenticate. The system includes protection against Brute Force attacks and CSRF (Cross-Site Request Forgery).
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+-   **Feature:** Secure Login/Register System.
+-   **Tech:** Laravel Auth Middleware.
 
-### Premium Partners
+![Login Screen](prints/print03.png)
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+---
 
-## Contributing
+## 🛠️ Admin Dashboard
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Once logged in, the application interface adapts using **Blade Directives (`@auth`)**. The user gains access to the "Admin Mode" panel, which allows for content management directly from the home screen, without needing a separate complex backend dashboard.
 
-## Code of Conduct
+![Admin Dashboard](prints/print04.png)
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+---
 
-## Security Vulnerabilities
+## ➕ Creating Content (CRUD)
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+The "Create" functionality uses a dedicated form with server-side validation.
 
-## License
+-   **Validation:** Ensures URLs are valid and titles are not empty.
+-   **Protection:** Uses `$fillable` property in the Model to prevent Mass Assignment vulnerabilities.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+![Create Link Form](prints/print05.png)
+
+---
+
+## ✏️ Managing Links (Edit & Delete)
+
+I implemented a sleek UI where action buttons (Edit/Delete) only appear when the admin hovers over a specific link.
+
+-   **Edit:** Pre-fills the form with existing data using the `old()` helper.
+-   **Delete:** Requires user confirmation before removal to prevent accidents.
+
+**Interactive Hover Actions:**
+![Hover Actions](prints/print07.png)
+
+**Edit Form with Error Handling:**
+![Edit Form](prints/print08.png)
+
+---
+
+## ⚙️ How to Run (Local Installation)
+
+This project uses **Laravel Sail** (Docker), ensuring consistency across all environments.
+
+1.  **Clone the repository:**
+
+    ```bash
+    git clone [https://github.com/YOUR-USERNAME/laravel-bio-links.git](https://github.com/YOUR-USERNAME/laravel-bio-links.git)
+    cd laravel-bio-links
+    ```
+
+2.  **Start the Application:**
+
+    ```bash
+    ./vendor/bin/sail up -d
+    ```
+
+3.  **Setup Database:**
+
+    ```bash
+    ./vendor/bin/sail artisan migrate --seed
+    ```
+
+4.  **Install Frontend:**
+
+    ```bash
+    ./vendor/bin/sail npm install && ./vendor/bin/sail npm run dev
+    ```
+
+5.  **Access:** Open [http://localhost](http://localhost).
+
+---
+
+## 📝 Author
+
+Developed by **William Dias**.
+Backend Developer focusing on PHP, Laravel, and Clean Architecture.
